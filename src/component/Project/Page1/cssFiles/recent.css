@@ -1,0 +1,41 @@
+.hi{
+    
+    margin-top: 120px;
+}
+.searches{
+    margin-left: 60px;
+}
+.recents{
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    width: 1150px;
+    margin-left: 30px;
+    margin-top: 10px;
+    /* background-color: rgb(255, 127, 234); */
+}
+.hlo{
+    display: flex;
+    justify-content: space-between;
+
+}
+.imag{
+    margin-top: 20px;
+}
+
+.time{
+    height: 120px;
+    width:560px ;
+    gap: 30px;
+    border: 1px solid #EAEAEA;
+    border-radius: 10px;
+    /* background-color: brown; */
+}
+.dept{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.sin{
+    color: #1262AE;
+}

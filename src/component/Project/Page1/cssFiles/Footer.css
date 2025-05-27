@@ -1,0 +1,115 @@
+.footdiv{
+    height: 165px;
+    width: 1263px;
+    /* background-color: aquamarine; */
+    margin-bottom: 300px;
+    /* position: relative; */
+}
+.footimg{
+    width: 1263px;
+    padding: 0%;
+    position: absolute;
+}
+.footdiv2{
+  
+    width: 1263px;
+    height: 200px;
+    /* padding: 0%; */
+    background: linear-gradient(to right,#0B5BA8,#299BD8);
+   
+    /* position: relative; */
+   
+
+}
+.subscribe{
+    height: 370px;
+    width: 470px;
+    /* background-color: aquamarine; */
+    position: absolute;
+    margin-left: 396px;
+    margin-top: 20px;
+    /* padding-top: 90px; */
+    
+}
+.travelform{
+    height: 50px;
+    width: 400px;
+    /* background-color: rgb(140, 140, 225); */
+    margin-left: 35px;
+    margin-top: 30px;
+    position: absolute;
+    text-align: center;
+}
+.news{
+    color: #1262AE;
+    font-weight: 400;
+}
+.get{
+    font-weight: 700;
+    color: #434343;
+    font-size: x-large;
+}
+.mainform{
+    height: 240px;
+    width: 400px;
+    background-color: #FFFFFF;
+    margin-left: 35px;
+    margin-top: 100px;
+    border-radius: 10px;
+    color: #576074;
+}
+.text1{
+    height: 25px;
+    width: 355px;
+    /* background-color: antiquewhite; */
+    margin-left: 20px;
+    margin-top: 15px;
+    position: absolute;
+
+}
+.nam,.name{
+    height: 50px;
+    width: 347px;
+    border: 1px solid black;
+    /* background-color: #576074; */
+    border-radius: 5px;
+    margin-bottom: 10px;
+    color: #00000099;
+    padding-left: 10px;
+
+   
+}
+
+/* .name{
+     height: 50px;
+    width: 347px;
+     background-color: #576074; 
+    border-radius: 5px;
+    margin-top: 10px;
+
+} */
+.duo{
+    position: absolute;
+    margin-top: 55px;
+    margin-left: 20px;
+
+    
+}
+.sub{
+    height: 35px;
+    width: 90px;
+    background-color:#F99A0E ;
+    margin-top: 190px;  
+    margin-left: 20px;
+    color: #FFFFFF;
+    font-size:x-small;
+    border-radius: 5px;
+    border: 0px;
+
+}
+:hover.sub{
+     height: 37px;
+    width: 92px;
+    background-color: #fc9700;
+
+}

@@ -1,0 +1,39 @@
+.nav{
+    position: static;
+}
+.out{
+    /* position: fixed; */
+    
+    height: 70px;
+    width: 100%;
+    background-color: #FFFFFF;
+    display: flex;
+    /* justify-content: center; */
+    align-items: center;
+    justify-content: space-between;
+    /* justify-content: right; */
+}
+.hov{
+    color:#424242;
+}
+:hover.hov{
+    color: #1262AF;
+}
+
+
+
+.fickle{
+    margin-left: 40px;
+}
+
+a{
+    text-decoration: none;
+    margin: 25px;
+   /* padding: 10px; */
+
+}
+.pic{
+    height: 30px;
+    width: 30px;
+    border-radius: 50px;
+}

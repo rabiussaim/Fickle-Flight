@@ -1,0 +1,19 @@
+body{
+    background-color: cadetblue;
+   }
+  table,tr,th,td{
+    border: 2px solid black;
+  }
+  .bt1{
+  
+    background-color: aquamarine;
+  
+    /* align-items: center; */
+  }
+  .But{
+    height: 80px;
+    width: 100%;
+    background-color: aquamarine;
+    display: flex; 
+    justify-content: space-around;
+    align-items: center;}
