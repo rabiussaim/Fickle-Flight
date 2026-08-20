@@ -1,50 +1,64 @@
-.all{
-    display: flex;
-    position: absolute;
-    
+.search-flights-wrapper {
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
 }
-.box{
-    height: 50px;
-    width: 700px;
-    /* background-color: aquamarine; */
-    margin-left: 20px;
-    display: flex;
-    gap: 10px;
-    align-items: center;
-    justify-content: center;
-    /* margin-top: 50px; */
+
+.search-flights-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)) 160px;
+  gap: 14px;
+  background: #FFFFFF;
+  padding: 16px 20px;
+  border-radius: var(--radius-md, 12px);
+  box-shadow: var(--shadow-md, 0 4px 16px rgba(0, 0, 0, 0.08));
+  align-items: flex-end;
 }
-.box1{
-   
-    height: 40px;
-    width: 225px;
-    background-color:#FFFFFF;
-    text-align: left;
-    border-radius: 5px;
-    color: #00000099;
-    /* border: 1.5px solid black; */
+
+.search-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }
-.bu{
-    width: 150px;
-height: 40px;
-margin-left: 10px;
-margin-top: 5px;
-padding: 5px;
-border-radius: 5px;
-background-color: rgb(242, 129, 15);
-color: #FFFFFF;
-border: 0px;
+
+.search-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-sub, #57575D);
+  text-transform: uppercase;
 }
-.search{
-    position: relative;
-    height: 70px;
-    width: 900px;
-    background-color:#FFFFFF;
-    margin-left: 150px;
-    margin-bottom: 0px;
-    /* border-radius: 10px; */
-    
+
+.field-input {
+  height: 42px;
+  border: 1px solid var(--border-color, #EAEAEA);
+  border-radius: var(--radius-sm, 8px);
+  padding: 0 12px;
+  font-size: 14px;
+  background-color: #F8F9FB;
+  transition: var(--transition);
 }
-.full{
-    border-radius: 30px;
+
+.field-input:focus {
+  border-color: var(--primary-color, #1262AF);
+  background-color: #FFFFFF;
+}
+
+.search-btn {
+  height: 42px;
+  background-color: var(--accent-color, #F99A0E);
+  color: #FFFFFF;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: var(--radius-sm, 8px);
+  transition: var(--transition);
+}
+
+.search-btn:hover {
+  background-color: var(--accent-hover, #fc9700);
+}
+
+@media (max-width: 768px) {
+  .search-flights-form {
+    grid-template-columns: 1fr;
+  }
 }

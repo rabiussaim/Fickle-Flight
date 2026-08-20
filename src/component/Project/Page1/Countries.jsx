@@ -1,100 +1,48 @@
-import React, { useState } from "react";
-// import "./Herosec"
-import "./cssFiles/countries.css"
-import ParisImage from "./CountriesImg/ParisImage.png"
-import GreeceImage from "./CountriesImg/GreeceImage.png"
-import NorwayImage from "./CountriesImg/NorwayImage.png"
-import TuscanyImage from "./CountriesImg/TuscanyImage.png"
-import arrowright from"./CountriesImg/arrow-right.png"
-function Arr(){
-    const[array,setarray]=useState([
-        {
-        id:1,
-        par:"Paris",
-        Fro:"From",
-        price:"$699",
-        image: ParisImage,
-        },
+import React from "react";
+import "./cssFiles/countries.css";
+import ParisImage from "./CountriesImg/ParisImage.png";
+import GreeceImage from "./CountriesImg/GreeceImage.png";
+import NorwayImage from "./CountriesImg/NorwayImage.png";
+import TuscanyImage from "./CountriesImg/TuscanyImage.png";
+import arrowright from "./CountriesImg/arrow-right.png";
 
-        {
-            id:1,
-            par:"Greece",
-            Fro:"From",
-            price:"$1079",
-            image:GreeceImage,
-            },
+function Countries() {
+  const destinations = [
+    { id: 1, name: "Paris", label: "From", price: "$699", image: ParisImage },
+    { id: 2, name: "Greece", label: "From", price: "$1079", image: GreeceImage },
+    { id: 3, name: "Norway", label: "From", price: "$699", image: NorwayImage },
+    { id: 4, name: "Tuscany", label: "From", price: "$1245", image: TuscanyImage },
+  ];
 
-            {
-                id:1,
-                par:"Morway",
-                Fro:"From",
-                price:"$699",
-                image:NorwayImage,
-                },   
+  return (
+    <section className="destinations-section">
+      <div className="section-header-row">
+        <h2 className="section-title">Most Popular Destinations</h2>
+        <a href="#all-destinations" className="view-all-link">
+          <span>View all destinations</span>
+          <img src={arrowright} alt="Arrow" className="arrow-icon" />
+        </a>
+      </div>
 
-
-                {
-                    id:1,
-                    par:"Tuscany",
-                    Fro:"From",
-                    price:"$1245",
-                    image:TuscanyImage,
-                    },
-                    // {
-                    // id:3,
-                   
-                    // image:arrowright,
-                    // },
-
-
-])
-    return(
-        
-        
-
-      <div className="flex2">
-        <div className="setBOX">
-          <div className="inside">
-             Most Popular Destinations
-          </div>
-      
-          <div className="view">View all destinations
-            {/* <div className="arrow"> */}
-            <div className="arr">
-               <img src={arrowright} alt="" />
+      <div className="destinations-grid">
+        {destinations.map((item) => (
+          <div className="destination-card" key={item.id}>
+            <div className="card-image-wrapper">
+              <img src={item.image} alt={item.name} className="destination-img" />
+              <div className="card-overlay-gradient"></div>
             </div>
-            {/* </div> */}
+            <div className="card-info-content">
+              <h4 className="destination-name">{item.name}</h4>
+              <div className="price-tag-badge">
+                <span className="from-text">{item.label}</span>
+                <span className="price-value">{item.price}</span>
+              </div>
+            </div>
           </div>
-          </div>
-
-            <div className="setImage">
-        {array.map((value)=>{
-            return(
-                
-                <div className="par">
-                    
-                    <img src={value.image} alt="" className="setImageBox">
-                    </img>
-                    <div className="setImageBox2">
-
-                        <div className="Cname"><p>{value.par}</p></div>
-                       
-                       <div className="Cname"> <p>{value.Fro}</p>
-                        <h1>{value.price}</h1></div>
-                        </div> 
-                    
-                    
-                    </div>
-                
-              
-              
-            )
-        })}
-        </div>
-</div>
-
-       
-
-    )
+        ))}
+      </div>
+    </section>
+  );
 }
-export default Arr;
+
+export default Countries;

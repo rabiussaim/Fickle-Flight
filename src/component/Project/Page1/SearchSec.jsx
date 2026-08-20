@@ -1,53 +1,110 @@
-import React from "react"
-import "./cssFiles/searchsec.css"
-import back from "../searchFlightsImg/back.png"
-import Title from "../searchFlightsImg/Title.png"
-// import "./SearchFlights"
+import React, { useState } from "react";
+import "./cssFiles/searchsec.css";
+import back from "../searchFlightsImg/back.png";
 
-function Search(){
-    return(
-<div className="SearchSec">
-        <img className="back" src={back}  alt="Image" />
-        <img className="title" src={Title} alt="" />
+function SearchSec({ onSearch }) {
+  const [tripType, setTripType] = useState("Return");
+  const [departure, setDeparture] = useState("Singapore (SIN)");
+  const [arrival, setArrival] = useState("Los Angeles (LAX)");
+  const [date, setDate] = useState("2026-09-15");
 
-    <div className=" search">
-    
-      <div className="flex">
-      <p className="para">SEARCH  FLIGHTS</p>
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (onSearch) {
+      onSearch({ tripType, departure, arrival, date });
+    }
+  };
 
-      <div className="option">
-
-    <label htmlFor="">
-<input type="radio"  value="Return"  />Return
-</label>
- <label htmlFor="">
-<input type="radio"  value="One-Way"  />One-Way
-</label>
-
-    </div>
+  return (
+    <section className="hero-search-section">
+      <div className="hero-bg-overlay">
+        <img className="hero-bg-img" src={back} alt="Background Banner" />
+        <div className="hero-gradient-cover"></div>
       </div>
 
+      <div className="hero-content-container container">
+        <div className="hero-text-group">
+          <h1 className="hero-main-title">Let's explore & book your next trip</h1>
+          <p className="hero-sub-title">Discover top flight deals, luxury stays, and memorable holiday destinations</p>
+        </div>
+
+        <div className="hero-search-card">
+          <div className="search-header-row">
+            <h2 className="search-card-title">SEARCH FLIGHTS</h2>
+            <div className="trip-type-options">
+              <label className={`radio-label ${tripType === "Return" ? "active" : ""}`}>
+                <input
+                  type="radio"
+                  name="tripType"
+                  value="Return"
+                  checked={tripType === "Return"}
+                  onChange={(e) => setTripType(e.target.value)}
+                />
+                <span>Return</span>
+              </label>
+              <label className={`radio-label ${tripType === "One-Way" ? "active" : ""}`}>
+                <input
+                  type="radio"
+                  name="tripType"
+                  value="One-Way"
+                  checked={tripType === "One-Way"}
+                  onChange={(e) => setTripType(e.target.value)}
+                />
+                <span>One-Way</span>
+              </label>
+            </div>
+          </div>
+
+          <form className="search-form-row" onSubmit={handleSubmit}>
+            <div className="form-input-group">
+              <label className="input-legend">Departure</label>
+              <div className="input-with-icon">
+                <span className="input-icon">🛫</span>
+                <input
+                  type="text"
+                  className="search-input"
+                  value={departure}
+                  onChange={(e) => setDeparture(e.target.value)}
+                  placeholder="Departure Airport"
+                />
+              </div>
+            </div>
+
+            <div className="form-input-group">
+              <label className="input-legend">Arrival</label>
+              <div className="input-with-icon">
+                <span className="input-icon">🛬</span>
+                <input
+                  type="text"
+                  className="search-input"
+                  value={arrival}
+                  onChange={(e) => setArrival(e.target.value)}
+                  placeholder="Arrival Airport"
+                />
+              </div>
+            </div>
+
+            <div className="form-input-group">
+              <label className="input-legend">Date</label>
+              <div className="input-with-icon">
+                <span className="input-icon">📅</span>
+                <input
+                  type="date"
+                  className="search-input date-input"
+                  value={date}
+                  onChange={(e) => setDate(e.target.value)}
+                />
+              </div>
+            </div>
+
+            <button type="submit" className="search-submit-btn">
+              <span>Search Flights</span>
+            </button>
+          </form>
+        </div>
       </div>
-      {/* <div className="all" >
+    </section>
+  );
+}
 
-<div className="box">
-   <fieldset className="box1" > <legend>Departure</legend><input type="text" placeholder="text" />   </fieldset>
-   <fieldset className="box1"> <legend>Arrival</legend> <input type="text" placeholder="text" /> </fieldset>
-   <fieldset className="box1"> <legend>Date</legend>  <input type="date" name="" className="date" />  </fieldset>
-
-</div>
-
-<button>Search Flights</button>
-</div> */}
-
-</div>
-
-
-    );
-};
-export default Search;
-
-
-
-
-
+export default SearchSec;

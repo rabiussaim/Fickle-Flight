@@ -1,43 +1,89 @@
-.setdivheight{
-    height: 260px;
-    width: 260px;
-    margin-right: 10px;
-    /* background-color: rgb(248, 248, 11); */
-    border-radius: 15px;
-    margin-bottom: 20px;
-}
-.setImage2{
-    display: flex;
-    justify-content: space-around;
-    margin-top: 19px;
-    margin-left: 40px;
-    margin-right: 30px;
- }
-.setinner2{
-    display: flex;
-    justify-content: space-between;
-/* margin-left: 10px; */
-/* margin-right: 20px; */
-
+.holidays-section {
+  width: 100%;
 }
 
-.pricee{
-    color: #1262AF;
-
+.holidays-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+  width: 100%;
 }
-.outbox{
-    background-color:#FFFFFF;
-    border: 2px solid whitesmoke;
-    height: 55px;
-    /* margin-right: 0px; */
 
+.holiday-card {
+  background-color: #FFFFFF;
+  border-radius: var(--radius-md, 12px);
+  overflow: hidden;
+  border: 1px solid var(--border-color, #EAEAEA);
+  box-shadow: var(--shadow-sm, 0 2px 8px rgba(0, 0, 0, 0.06));
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  transition: var(--transition);
 }
-.setimgheight{
-    width: 260px;
-    
-       
-}
-/* .setimgheight2{
-    height: 220px;
 
-} */
+.holiday-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md, 0 4px 16px rgba(0, 0, 0, 0.08));
+  border-color: rgba(18, 98, 175, 0.3);
+}
+
+.holiday-img-container {
+  position: relative;
+  width: 100%;
+  height: 170px;
+  overflow: hidden;
+}
+
+.holiday-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.holiday-card:hover .holiday-img {
+  transform: scale(1.06);
+}
+
+.duration-pill {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(4px);
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 12px;
+}
+
+.holiday-info-box {
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.holiday-name {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-main, #303030);
+}
+
+.holiday-tag {
+  font-size: 12px;
+  color: var(--text-muted, #8E8E94);
+}
+
+.holiday-price {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--primary-color, #1262AF);
+}
+
+@media (max-width: 600px) {
+  .holidays-grid {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  }
+}

@@ -1,94 +1,50 @@
-import React, { useState } from "react";
-import PalawanImage from "../PalawanImage.png"
-import Bali from "../Bali.png"
-import BoracayImage from "../BoracayImage.png"
-import SwitzerlandImage from "../SwitzerlandImage.png"
-import arrowright from"./CountriesImg/arrow-right.png"
-import "./cssFiles/Holiday.css"
+import React from "react";
+import PalawanImage from "../PalawanImage.png";
+import Bali from "../Bali.png";
+import BoracayImage from "../BoracayImage.png";
+import SwitzerlandImage from "../SwitzerlandImage.png";
+import arrowright from "./CountriesImg/arrow-right.png";
+import "./cssFiles/Holiday.css";
 
-function Arr2(){
-    const[array,setarray]=useState([
-        {
-        id:1,
-        con:"Bali",
-        cod:"4D3N",
-        pri:"$899",
-        image: Bali,
-        },
+function Holiday() {
+  const holidayPackages = [
+    { id: 1, name: "Bali", duration: "4D3N", price: "$899", image: Bali },
+    { id: 2, name: "Swiss", duration: "6D5N", price: "$900", image: PalawanImage },
+    { id: 3, name: "Boracay", duration: "5D4N", price: "$699", image: BoracayImage },
+    { id: 4, name: "Palawan", duration: "4D3N", price: "$789", image: SwitzerlandImage },
+  ];
 
-        {
-            id:1,
-            con:"Swiss",
-            cod:"6D5N",
-            pri:"$900",
-            image:PalawanImage,
-            },
+  return (
+    <section className="holidays-section">
+      <div className="section-header-row">
+        <h2 className="section-title">Recommended Holidays</h2>
+        <a href="#all-holidays" className="view-all-link">
+          <span>View all holidays</span>
+          <img src={arrowright} alt="Arrow" className="arrow-icon" />
+        </a>
+      </div>
 
-            {
-                id:1,
-                 con:"Boracya",
-                cod:"5D4N",
-                 pri:"$699",
-                image:BoracayImage,
-                },   
-
-
-                {
-                    id:1,
-                    con:"Palawan",
-                    cod:"4D3N",
-                    pri:"$789",
-                    image:SwitzerlandImage,
-                    },
-
-                ])
-return(
-        
-    
-
-<div className="flex2">
-<div className="setBOX">
-  <div className="inside">
-     Recommended Holidays
-  </div>
-
-  <div className="view">View all holidays
-  
-    <div className="arr">
-       <img src={arrowright} alt="" />
-    </div>
- 
-  </div>
-  </div>
-
-    <div className="setImage2">
-{array.map((value)=>{
-    return(
-        
-        <div className="setdivheight">
-
-          {/* <div className="setimgheight2">   */}
-            <img src={value.image} alt="" className="setimgheight">
-            </img>
-          {/* </div> */}
-
-                 <div className="outbox" >
-                  <div className="setinner2">
-                      <div ><div>{value.con}</div>
-                            <div  style={{color:"#8E8E94"}}>{value.cod}</div></div>
-                      <div className="pricee" > <h2>{value.pri}</h2></div>
-                </div>
-                </div>
-    </div> 
-                    
-            
-    )
-})}
-</div>
-</div>
-
-
-
-)
+      <div className="holidays-grid">
+        {holidayPackages.map((pkg) => (
+          <div className="holiday-card" key={pkg.id}>
+            <div className="holiday-img-container">
+              <img src={pkg.image} alt={pkg.name} className="holiday-img" />
+              <span className="duration-pill">{pkg.duration}</span>
+            </div>
+            <div className="holiday-info-box">
+              <div className="holiday-text-group">
+                <h4 className="holiday-name">{pkg.name}</h4>
+                <p className="holiday-tag">Package Tour</p>
+              </div>
+              <div className="holiday-price-group">
+                <span className="holiday-price">{pkg.price}</span>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
 }
-export default Arr2;
+
+export default Holiday;

@@ -1,502 +1,426 @@
 import React, { useState } from "react";
 import "./MainPage.css";
-import Navvbar from "../../Page1/Navvbar"
-import BannerBack from "./Banner Back.png"
-import turkish from "./turkish.png"
-import SearchFlight from "../../Page1/SearchFlights"
-import Flighticon from "./Flight icons.png"
-import SIA from "./SIA.png"
-import japan from "./japan.png"
-import ANA from "./ANA.png"
-import americaairlines from "./american-airlines.png"
-import jahaz from "./jahaz.png"
-import classicon from "./Class icon.png"
-import lucide_users from "./lucide_users.png"
-import Footer from "../../Page1/Footer"
-import shortBanner from "./shortBanner.png"
-import filters from "./filters.png"
-import ResultsImage from "./Results Image.png"
-import Vector from "./Vector.png"
-import Group from "../../Page1/PopularImgs/Group.png"
-import ResultImg from "./ResultsImg.png"
-import ResultsImg3 from "./ResultsImg3.png"
-import ResultsImg4 from "./ResultsImg4.png"
-function Main() {
-    const [searchh, setsearchh] = useState([
-        {
-            heading: "Stops",
-            stop1: "1 stop",
-            stop2: "2 stop",
+import Navvbar from "../../Page1/Navvbar";
+import SearchFlight from "../../Page1/SearchFlights";
+import Footer from "../../Page1/Footer";
 
-        },
+// Assets
+import BannerBack from "./Banner Back.png";
+import turkish from "./turkish.png";
+import SIA from "./SIA.png";
+import japan from "./japan.png";
+import ANA from "./ANA.png";
+import americaairlines from "./american-airlines.png";
+import Flighticon from "./Flight icons.png";
+import jahaz from "./jahaz.png";
+import classicon from "./Class icon.png";
+import lucide_users from "./lucide_users.png";
+import shortBanner from "./shortBanner.png";
+import filters from "./filters.png";
+import ResultsImage from "./Results Image.png";
+import Vector from "./Vector.png";
+import ResultImg from "./ResultsImg.png";
+import ResultsImg3 from "./ResultsImg3.png";
+import ResultsImg4 from "./ResultsImg4.png";
 
-        {
-            heading: "Booking Options",
-            stop1: "Book on Fickleflight",
-            stop2: "Official Airline Websites",
+function MainPage({ activeTab = "flights", onTabChange }) {
+  const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
 
-        },
+  const searchFilters = [
+    {
+      heading: "Stops",
+      stop1: "1 stop",
+      stop2: "2 stops",
+    },
+    {
+      heading: "Booking Options",
+      stop1: "Book on Fickleflight",
+      stop2: "Official Airline Websites",
+    },
+    {
+      heading: "Flight Experience",
+      stop1: "No overnight flights",
+      stop2: "No long stop-overs",
+    },
+  ];
 
-        {
-            heading: "Flight Experience",
-            stop1: "No overnight flights",
-            stop2: "No long stop-overs",
+  const results = [
+    {
+      id: 1,
+      image: turkish,
+      time1: "11:35 PM",
+      time2: "4:45 PM",
+      sin: "SIN",
+      dis: "33H 10M, 1-stop",
+      lax: "LAX",
+      price: "S$ 723",
+      textt: "Turkish Airlines",
+    },
+    {
+      id: 2,
+      image: SIA,
+      time1: "8:45 PM",
+      time2: "7:55 PM",
+      sin: "SIN",
+      dis: "15H 10M, 2-stop",
+      lax: "LAX",
+      price: "S$ 900",
+      textt: "Singapore Airlines",
+    },
+    {
+      id: 3,
+      image: japan,
+      time1: "8:20 PM",
+      time2: "9:50 PM",
+      sin: "SIN",
+      dis: "17H 30M, 1-stop",
+      lax: "LAX",
+      price: "S$ 859",
+      textt: "Japan Airlines",
+    },
+    {
+      id: 4,
+      image: ANA,
+      time1: "6:35 PM",
+      time2: "9:50 PM",
+      sin: "SIN",
+      dis: "19H 15M, 1-stop",
+      lax: "LAX",
+      price: "S$ 936",
+      textt: "ANA",
+    },
+    {
+      id: 5,
+      image: americaairlines,
+      time1: "8:20 PM",
+      time2: "9:50 PM",
+      sin: "SIN",
+      dis: "17H 30M, 1-stop",
+      lax: "LAX",
+      price: "S$ 936",
+      textt: "American Airlines",
+    },
+  ];
 
-        }
-    ])
-    const [results, setresults] = useState([
-        {
-            id: 1,
-            image: turkish,
-            time1: "11:35PM",
-            image2: Flighticon,
-            time2: "4:45PM",
-            sin: "SIN",
-            dis: "33H 10M,1-stop",
-            lax: "LAX",
-            price: "S$ 723",
-            textt: "Turkish Airlines"
-        },
+  const recentlyBooked = [
+    {
+      id: 1,
+      image3: SIA,
+      text3: "Singapore Airlines",
+      pre: "$1,128",
+      text4: "Singapore",
+      sin: "SIN",
+      lax: "LAX",
+      text5: "Los Angeles",
+      ClassImg: classicon,
+      UserImg: lucide_users,
+      text6: "Booked on ",
+      pedia: "Expedia",
+      time4: "1s Ago!",
+    },
+    {
+      id: 2,
+      image3: americaairlines,
+      text3: "American Airlines",
+      pre: "$1,024",
+      text4: "San Francisco",
+      sin: "SFO",
+      lax: "SIN",
+      text5: "Singapore",
+      ClassImg: classicon,
+      UserImg: lucide_users,
+      text6: "Booked on ",
+      pedia: "Kayak",
+      time4: "2s Ago!",
+    },
+    {
+      id: 3,
+      image3: japan,
+      text3: "Japan Airlines",
+      pre: "$2,996",
+      text4: "Phoenix",
+      sin: "PHX",
+      lax: "DXB",
+      text5: "Dubai",
+      ClassImg: classicon,
+      UserImg: lucide_users,
+      text6: "Booked on ",
+      pedia: "Skyscanner",
+      time4: "3s Ago!",
+    },
+  ];
 
-        {
-            id: 1,
-            image: SIA,
-            time1: "8:45PM",
-            image2: Flighticon,
-            time2: "7:55PM",
-            sin: "SIN",
-            dis: "15H 10M,2-stop",
-            lax: "LAX",
-            price: "S$ 900",
-            textt: "Singapore Airlines"
-        },
+  const hotelCards = [
+    {
+      cardsImg: ResultsImage,
+      resultText: "1 king bed standard",
+      holidayText: "Holiday Inn Express...",
+      resulotRating: "4.7",
+      reviewsResult: "(1,136 reviews)",
+      cardsPrice: "S$ 286",
+      night: "/night",
+    },
+    {
+      cardsImg: ResultImg,
+      resultText: "Bed in Quad",
+      holidayText: "Freehand Los Angeles",
+      resulotRating: "4.2",
+      reviewsResult: "(1,941 reviews)",
+      cardsPrice: "S$ 198",
+      night: "/night",
+    },
+    {
+      cardsImg: ResultsImg3,
+      resultText: "1 King, City view",
+      holidayText: "The Westin Bonaventure",
+      resulotRating: "4.1",
+      reviewsResult: "(1,002 reviews)",
+      cardsPrice: "S$ 289",
+      night: "/night",
+    },
+    {
+      cardsImg: ResultsImg4,
+      resultText: "Deluxe King",
+      holidayText: "The Ritz-Carlton, LA",
+      resulotRating: "4.7",
+      reviewsResult: "(1,136 reviews)",
+      cardsPrice: "S$ 386",
+      night: "/night",
+    },
+  ];
 
-        {
-            id: 1,
-            image: japan,
-            time1: "8:20PM",
-            image2: Flighticon,
-            time2: "9:50PM",
-            sin: "SIN",
-            dis: "17H 30M,1-stop",
-            lax: "LAX",
-            price: "S$ 859",
-            textt: "Japan Airlines"
-        },
+  const showFlights = activeTab === "flights" || activeTab === "all";
+  const showHotels = activeTab === "hotels" || activeTab === "all";
 
-        {
-            id: 1,
-            image: ANA,
-            time1: "6:35PM",
-            image2: Flighticon,
-            time2: "9:50PM",
-            sin: "SIN",
-            dis: "19H 15M,1-stop",
-            lax: "LAX",
-            price: "S$ 936",
-            textt: "ANA"
-        },
+  return (
+    <div className="main-page-wrapper">
+      <Navvbar activeTab={activeTab} onTabChange={onTabChange} />
 
-        {
-            id: 1,
-            image: americaairlines,
-            time1: "8:20PM",
-            image2: Flighticon,
-            time2: "9:50PM",
-            sin: "SIN",
-            dis: "17H 30M,1-stop",
-            lax: "LAX",
-            price: "S$ 936",
-            textt: "American Airlines"
-        },
+      {/* Flight Search & Results Section */}
+      {showFlights && (
+        <section className="flights-search-page">
+          <div className="search-banner-hero">
+            <img src={BannerBack} alt="Banner" className="search-banner-img" />
+            <div className="banner-overlay">
+              <h1 className="banner-heading">Where are you off to?</h1>
+            </div>
+          </div>
 
-        {
-            id: 1,
-            image: turkish,
-            time1: "11:35PM",
-            image2: Flighticon,
-            time2: "4:45PM",
-            sin: "SIN",
-            dis: "33H 10M,1-stop",
-            lax: "LAX",
-            price: "S$ 674",
-            textt: "Turkish Airlines"
-        },
+          <div className="search-bar-floating container">
+            <SearchFlight />
+          </div>
 
-        {
-            id: 1,
-            image: japan,
-            time1: "10:25PM",
-            image2: Flighticon,
-            time2: "9:10PM",
-            sin: "SIN",
-            dis: "26H 45M,1-stop",
-            lax: "LAX",
-            price: "S$ 859",
-            textt: "Japan Airlines"
-        },
-
-
-    ])
-    const [third, setthird] = useState([
-        {
-            image3: SIA,
-            text3: "Singapore Airlines",
-            pre: "$1128",
-            text4: "Singhapur",
-            sin: "SIN",
-            jahazImg: jahaz,
-            lax: "LAX",
-            text5: "Los Angles",
-            ClassImg: classicon,
-            UserImg: lucide_users,
-            text6: "Booked on ",
-            pedia: "Expedia",
-            time4: "1s Ago!"
-        },
-        {
-            image3: americaairlines,
-            text3: "American Airlines",
-            pre: "$1024",
-            text4: "SanFrancisco",
-            sin: "SFO",
-            jahazImg: jahaz,
-            lax: "SIN",
-            text5: " SingaPore",
-            ClassImg: classicon,
-            UserImg: lucide_users,
-            text6: "Booked on ",
-            pedia: "Kayak",
-            time4: "2s Ago!"
-        },
-        {
-            image3: japan,
-            text3: "Japan Airlines",
-            pre: "$2996",
-            text4: "Phoenix",
-            sin: "PHX",
-            jahazImg: jahaz,
-            lax: "DXB",
-            text5: "Dubai",
-            ClassImg: classicon,
-            UserImg: lucide_users,
-            text6: "Booked on ",
-            pedia: "skyscanne",
-            time4: "3s Ago!"
-        },
-    ])
-
-    const [cards, setcards] = useState([
-        {
-            cardsImg: ResultsImage,
-            resultText: "1 king bed standard",
-            holidayText: "Holiday Inn Expre...",
-            vectorImg: Vector,
-            resulotRating: "4.7",
-            reviewsResult: "(1,136 reviews)",
-            videoImg: Group,
-            cardsPrice: "$S 286",
-            night: "/night",
-        },
-        {
-            cardsImg: ResultImg,
-            resultText: "Bed in Quad",
-            holidayText: "Freehand Los Angeles",
-            vectorImg: Vector,
-            resulotRating: "4.2",
-            reviewsResult: "(1,941 reviews)",
-            cardsPrice: "$S 198",
-            night: "/night",
-        },
-        {
-            cardsImg: ResultsImg3,
-            resultText: "1 King, City view",
-            holidayText: "The Westin Bonavent...",
-            vectorImg: Vector,
-            resulotRating: "4.1",
-            reviewsResult: "(1,002 reviews)",
-            // videoImg:Group,
-            cardsPrice: "$S 289",
-            night: "/night",
-        },
-        {
-            cardsImg: ResultsImg4,
-            resultText: "Deluxe King",
-            holidayText: "The Ritz-Carlton, L...",
-            vectorImg: Vector,
-            resulotRating: "4.7",
-            reviewsResult: "(1,136 reviews)",
-            videoImg: Group,
-            cardsPrice: "$S 286",
-            night: "/night",
-        },
-
-
-    ])
-
-    return (
-        <div className="Navv">
-            <hr />
-             <div className="homeDiv"><h2>Results Page</h2></div>
-            <hr />
-
-            <Navvbar />
-
-            <div className="BannerImg">
-                <div><img className="Banner" src={BannerBack} alt="" /></div>
-                <div className="bannertext"> Where are you off too?</div>
+          <div className="results-main-layout container">
+            {/* Mobile Filter Toggle Button */}
+            <div className="mobile-filter-bar">
+              <button
+                className="mobile-filter-btn"
+                onClick={() => setMobileFilterOpen(!mobileFilterOpen)}
+              >
+                <img src={filters} alt="Filter" className="filter-icon" />
+                <span>{mobileFilterOpen ? "Hide Filters" : "Show Filters"}</span>
+              </button>
             </div>
 
-            <div className="flig">
+            {/* Sidebar Filters */}
+            <aside className={`results-sidebar ${mobileFilterOpen ? "show-mobile" : ""}`}>
+              <h3 className="sidebar-title">10 out of 177 Results</h3>
+              <hr className="divider" />
 
-                < SearchFlight />
+              {searchFilters.map((filterGroup, index) => (
+                <div className="filter-group" key={index}>
+                  <h4 className="filter-group-heading">{filterGroup.heading}</h4>
+                  <label className="checkbox-item">
+                    <input type="checkbox" />
+                    <span>{filterGroup.stop1}</span>
+                  </label>
+                  <label className="checkbox-item">
+                    <input type="checkbox" />
+                    <span>{filterGroup.stop2}</span>
+                  </label>
+                </div>
+              ))}
 
-            </div>
+              <hr className="divider" />
 
+              <div className="filter-group">
+                <h4 className="filter-group-heading">Airlines</h4>
+                <label className="checkbox-item">
+                  <input type="checkbox" defaultChecked />
+                  <span>Singapore Airlines</span>
+                </label>
+                <label className="checkbox-item">
+                  <input type="checkbox" />
+                  <span>Qatar Airways</span>
+                </label>
+                <label className="checkbox-item">
+                  <input type="checkbox" />
+                  <span>Turkish Airlines</span>
+                </label>
+              </div>
+            </aside>
 
+            {/* Flight Results Cards */}
+            <main className="results-content-area">
+              <div className="results-count-bar">Showing 10 of 177 Flight Deals</div>
 
-            <div className="searchdiv">
-
-                <div className="stops">
-                    <div className="stopText"> 10 out of 177 Results</div>
-                    <hr />
-                    {searchh.map((value) => {
-                        return (
-                            <div>
-                                <div className="headingDiv">
-                                    <div className="headText">{value.heading}</div>
-                                    <div className="checkDiv">
-                                        <input type="checkbox" />
-                                        <div className="stop1">
-                                            {value.stop1}
-                                        </div>
-
-                                    </div>
-                                    <div className="checkDiv">
-                                        <input type="checkbox" />
-                                        <div className="stop1">
-                                            {value.stop2}
-                                        </div>
-                                    </div>
-                                </div>
-
-
-                            </div>
-
-                        )
-                    })}
-                    <hr />
-                    <div className="headTextt">
-                        <div className="headText">
-                            Airlines
-                        </div>
-                        <div className="checkDiv">
-                            <input type="checkbox" />
-                            <div className="stop1">
-                                Singapore Airlines
-                            </div>
-                        </div>
-                        <div className="checkDiv">
-                            <input type="checkbox" />
-                            <div className="stop1">
-                                Qatar Airways
-                            </div>
-                        </div>
+              <div className="flight-results-list">
+                {results.map((flight) => (
+                  <div className="flight-deal-card" key={flight.id}>
+                    <div className="airline-info-col">
+                      <img src={flight.image} alt={flight.textt} className="airline-logo" />
+                      <span className="airline-name">{flight.textt}</span>
                     </div>
 
-                </div>
+                    <div className="flight-route-col">
+                      <div className="flight-time-block">
+                        <span className="flight-time">{flight.time1}</span>
+                        <span className="airport-tag">{flight.sin}</span>
+                      </div>
 
-                <div className="results" >
-                    10 out of 177 Results
+                      <div className="flight-duration-block">
+                        <img src={Flighticon} alt="Flight route" className="flight-line-icon" />
+                        <span className="duration-text">{flight.dis}</span>
+                      </div>
 
-                    {results.map((value) => {
-                        return (
-
-                            <div className="flightcard">
-
-                                <div className="turkishmain">
-                                    <div className="space">
-                                        <div className="imagss">
-                                            <div className="mainImg"> <img src={value.image} alt="" /> </div>
-                                            <div className="textt" >{value.textt}</div>
-                                        </div>
-
-                                        <div className="times">
-                                            <div>
-                                                <div className="tiee">{value.time1} </div>
-                                                <div className="sin">{value.sin}</div>
-                                            </div>
-                                            <div>
-                                                <div><img src={Flighticon} alt="" /></div>
-                                                <div className="dis"> {value.dis}</div>
-                                            </div>
-                                            <div>
-                                                <div className="tiee">{value.time2}</div>
-                                                <div className="sin">{value.lax}</div>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <div className="prie">
-                                        {value.price}
-
-                                    </div>
-                                </div>
-
-                            </div>
-
-                        )
-                    })}
-                    <div ><button className="moreResults">Show more results</button></div>
-
-                </div>
-
-                <div className="recentbook">
-                    <div className="booked">RECENTLY BOOKED</div>
-                    <hr />
-                    {third.map((value) => {
-                        return (
-                            <div>
-
-                                <div className="singa">
-
-                                    <div>
-                                        <div className="siaMain" >
-                                            <div className="sia">
-                                                <img className="siaImg" src={value.image3} alt="" />
-                                                <div className="countryDib">{value.text3}</div>
-                                            </div>
-                                            <div className="finalPrice">{value.pre}</div>
-                                        </div>
-
-                                    </div>
-                                    <div className="locations">
-                                        <div className="locate">
-                                            <div className="departure">
-                                                <div className="sin2">{value.sin}</div>
-                                                <div className="text4">{value.text4}</div>
-                                            </div>
-
-                                            <div className="depar">
-                                                <img src={jahaz} alt="" />
-                                            </div>
-                                            <div className="departure">
-                                                <div className="sin2">{value.lax}</div>
-                                                <div className="text4">{value.text5}</div>
-
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div className="detailsDiv">
-                                        <div className="userDiv">
-                                            <div><img src={value.ClassImg} alt="" /></div>
-                                            <div className="economy">Economy</div>
-                                        </div>
-                                        <div className="userDiv">
-                                            <img src={value.UserImg} alt="" />
-                                            <div className="economy">2 Adults</div>
-
-
-                                        </div>
-                                    </div>
-                                    <hr />
-                                    <div className="providerDiv">
-                                        <div className=" provider">
-                                            <div className="bookedDiv">{value.text6}</div>
-                                            <div className="pedia">{value.pedia}</div>
-                                        </div>
-                                        <div className="secDiv" >{value.time4}</div>
-
-                                    </div>
-
-
-                                </div>
-                            </div>
-
-
-                        )
-                    })}
-                    <div className="showMore"> show more</div>
-                </div>
-
-
-
-
-            </div>
-
-            <Footer />
-            <div className="marg">
-
-            </div>
-            <hr />
-             <div className="homeDiv"><h2>Hotels Page</h2></div>
-            <hr />
-            <div>
-                <Navvbar />
-                <div>
-                    <img className="shortImg" src={shortBanner} alt="" />
-                    <div className="stayText">Stays in Los Angeles</div>
-                    <div className="recButton">
-                        <button className="recommend">Recommended</button>
-                        <button className="sameBut">Price</button>
-                        <button className="sameBut">Rating</button>
-                    </div>
-                </div>
-
-                <div className="summary">
-                    <div className="resultsText">200+ RESULTS</div>
-                    <div className="filterDiv">
-                        <div className="filterText">Filters</div>
-                        <div><img src={filters} alt="" /></div>
-                    </div>
-                </div>
-                <div className="sectionDiv">
-                    <div className="cardsDiv">
-                        {cards.map((value) => {
-                            return (
-                                <div className="innerCards">
-                                    <div >
-                                        <img className=" cardImg" src={value.cardsImg} alt="" />
-                                    </div>
-                                    <div className="resultDetail">
-                                        <div className="resultTitle">
-                                            <div className="resDiv">
-                                                <p className="resultText">{value.resultText}</p>
-                                                <p className="holText">{value.holidayText}</p>
-                                            </div>
-                                            <div><img className="videoImg" src={value.videoImg} alt="" /></div>
-                                        </div>
-                                        <div className="stars">
-                                            <div><img src={value.vectorImg} alt="" /></div>
-                                            <div>{value.resulotRating}</div>
-                                            <div className="reviewDiv">{value.reviewsResult}</div>
-                                        </div>
-                                       <div> 
-                                        <div className="ctaDiv">
-                                            <div className="cardDiv">{value.cardsPrice}</div>
-                                            <div className="nightText">{value.night}</div>
-                                            
-
-                                        </div>
-                                        <div><button className="detailsBut">View Details</button></div>
-                                       </div> 
-                                    </div>
-
-
-                                </div>
-
-                            )
-                        })}
-
+                      <div className="flight-time-block">
+                        <span className="flight-time">{flight.time2}</span>
+                        <span className="airport-tag">{flight.lax}</span>
+                      </div>
                     </div>
 
+                    <div className="flight-price-col">
+                      <span className="price-amount">{flight.price}</span>
+                      <button className="book-flight-btn">Book Now</button>
+                    </div>
+                  </div>
+                ))}
+              </div>
 
-                </div>
-                <Footer/>
+              <div className="load-more-wrapper">
+                <button className="load-more-btn">Show More Results</button>
+              </div>
+            </main>
+
+            {/* Recently Booked Sidebar */}
+            <aside className="recently-booked-sidebar">
+              <h3 className="recent-booked-title">RECENTLY BOOKED</h3>
+              <hr className="divider" />
+
+              <div className="recent-booked-list">
+                {recentlyBooked.map((item) => (
+                  <div className="booked-card" key={item.id}>
+                    <div className="booked-card-header">
+                      <div className="booked-airline">
+                        <img src={item.image3} alt={item.text3} className="booked-airline-logo" />
+                        <span className="booked-airline-name">{item.text3}</span>
+                      </div>
+                      <span className="booked-price">{item.pre}</span>
+                    </div>
+
+                    <div className="booked-route-box">
+                      <div className="booked-location">
+                        <span className="code-large">{item.sin}</span>
+                        <span className="city-small">{item.text4}</span>
+                      </div>
+
+                      <img src={jahaz} alt="Airplane" className="booked-plane-icon" />
+
+                      <div className="booked-location">
+                        <span className="code-large">{item.lax}</span>
+                        <span className="city-small">{item.text5}</span>
+                      </div>
+                    </div>
+
+                    <div className="booked-meta-row">
+                      <div className="meta-pill">
+                        <img src={item.ClassImg} alt="Class" className="meta-icon" />
+                        <span>Economy</span>
+                      </div>
+                      <div className="meta-pill">
+                        <img src={item.UserImg} alt="Passengers" className="meta-icon" />
+                        <span>2 Adults</span>
+                      </div>
+                    </div>
+
+                    <div className="booked-footer-row">
+                      <span className="provider-text">
+                        {item.text6}
+                        <strong className="pedia-name">{item.pedia}</strong>
+                      </span>
+                      <span className="timestamp-badge">{item.time4}</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <button className="show-more-booked-btn">Show More Recent</button>
+            </aside>
+          </div>
+        </section>
+      )}
+
+      {/* Hotels Search Page */}
+      {showHotels && (
+        <section className="hotels-page-section">
+          <div className="hotels-hero-banner">
+            <img src={shortBanner} alt="Hotels Banner" className="hotels-banner-img" />
+            <div className="hotels-banner-overlay container">
+              <h1 className="hotels-title">Stays in Los Angeles</h1>
+              <div className="hotels-filter-pills">
+                <button className="filter-pill active">Recommended</button>
+                <button className="filter-pill">Price</button>
+                <button className="filter-pill">Rating</button>
+              </div>
+            </div>
+          </div>
+
+          <div className="container hotels-content-body">
+            <div className="hotels-summary-bar">
+              <span className="results-count">200+ RESULTS FOUND</span>
+              <div className="filter-trigger">
+                <span>Filters</span>
+                <img src={filters} alt="Filter" />
+              </div>
             </div>
 
-        </div>
+            <div className="hotels-cards-grid">
+              {hotelCards.map((hotel, idx) => (
+                <div className="hotel-card-item" key={idx}>
+                  <div className="hotel-image-col">
+                    <img src={hotel.cardsImg} alt={hotel.holidayText} className="hotel-thumb" />
+                  </div>
 
-    )
+                  <div className="hotel-details-col">
+                    <div className="hotel-title-block">
+                      <span className="hotel-room-type">{hotel.resultText}</span>
+                      <h3 className="hotel-name">{hotel.holidayText}</h3>
+                    </div>
+
+                    <div className="hotel-rating-row">
+                      <img src={Vector} alt="Star" className="star-icon" />
+                      <span className="rating-score">{hotel.resulotRating}</span>
+                      <span className="reviews-text">{hotel.reviewsResult}</span>
+                    </div>
+
+                    <div className="hotel-price-row">
+                      <div className="price-tag">
+                        <span className="hotel-amount">{hotel.cardsPrice}</span>
+                        <span className="night-unit">{hotel.night}</span>
+                      </div>
+                      <button className="view-details-btn">View Details</button>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      <Footer />
+    </div>
+  );
 }
-export default Main;
+
+export default MainPage;

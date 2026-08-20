@@ -1,115 +1,236 @@
-.footdiv{
-    height: 165px;
-    width: 1263px;
-    /* background-color: aquamarine; */
-    margin-bottom: 300px;
-    /* position: relative; */
-}
-.footimg{
-    width: 1263px;
-    padding: 0%;
-    position: absolute;
-}
-.footdiv2{
-  
-    width: 1263px;
-    height: 200px;
-    /* padding: 0%; */
-    background: linear-gradient(to right,#0B5BA8,#299BD8);
-   
-    /* position: relative; */
-   
-
-}
-.subscribe{
-    height: 370px;
-    width: 470px;
-    /* background-color: aquamarine; */
-    position: absolute;
-    margin-left: 396px;
-    margin-top: 20px;
-    /* padding-top: 90px; */
-    
-}
-.travelform{
-    height: 50px;
-    width: 400px;
-    /* background-color: rgb(140, 140, 225); */
-    margin-left: 35px;
-    margin-top: 30px;
-    position: absolute;
-    text-align: center;
-}
-.news{
-    color: #1262AE;
-    font-weight: 400;
-}
-.get{
-    font-weight: 700;
-    color: #434343;
-    font-size: x-large;
-}
-.mainform{
-    height: 240px;
-    width: 400px;
-    background-color: #FFFFFF;
-    margin-left: 35px;
-    margin-top: 100px;
-    border-radius: 10px;
-    color: #576074;
-}
-.text1{
-    height: 25px;
-    width: 355px;
-    /* background-color: antiquewhite; */
-    margin-left: 20px;
-    margin-top: 15px;
-    position: absolute;
-
-}
-.nam,.name{
-    height: 50px;
-    width: 347px;
-    border: 1px solid black;
-    /* background-color: #576074; */
-    border-radius: 5px;
-    margin-bottom: 10px;
-    color: #00000099;
-    padding-left: 10px;
-
-   
+.main-footer-wrapper {
+  position: relative;
+  width: 100%;
+  margin-top: 60px;
 }
 
-/* .name{
-     height: 50px;
-    width: 347px;
-     background-color: #576074; 
-    border-radius: 5px;
-    margin-top: 10px;
-
-} */
-.duo{
-    position: absolute;
-    margin-top: 55px;
-    margin-left: 20px;
-
-    
+/* Newsletter Banner */
+.newsletter-section {
+  position: relative;
+  width: 100%;
+  min-height: 380px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 0;
 }
-.sub{
-    height: 35px;
-    width: 90px;
-    background-color:#F99A0E ;
-    margin-top: 190px;  
-    margin-left: 20px;
-    color: #FFFFFF;
-    font-size:x-small;
-    border-radius: 5px;
-    border: 0px;
 
+.newsletter-bg-cover {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
 }
-:hover.sub{
-     height: 37px;
-    width: 92px;
-    background-color: #fc9700;
 
+.newsletter-bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.newsletter-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(11, 91, 168, 0.8) 0%, rgba(41, 155, 216, 0.75) 100%);
+}
+
+.newsletter-card-container {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.newsletter-card {
+  width: 100%;
+  max-width: 520px;
+  background: #FFFFFF;
+  border-radius: var(--radius-md, 12px);
+  padding: 32px 28px;
+  box-shadow: var(--shadow-lg, 0 10px 30px rgba(18, 98, 175, 0.12));
+  text-align: center;
+}
+
+.newsletter-header {
+  margin-bottom: 20px;
+}
+
+.newsletter-tag {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--primary-color, #1262AF);
+  letter-spacing: 1px;
+}
+
+.newsletter-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-main, #303030);
+  margin-top: 6px;
+}
+
+.form-prompt {
+  font-size: 14px;
+  color: var(--text-sub, #57575D);
+  margin-bottom: 16px;
+}
+
+.inputs-stacked {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.newsletter-input {
+  width: 100%;
+  height: 46px;
+  border: 1px solid var(--border-color, #EAEAEA);
+  border-radius: var(--radius-sm, 8px);
+  padding: 0 14px;
+  font-size: 14px;
+  background-color: #F8F9FB;
+  transition: var(--transition);
+}
+
+.newsletter-input:focus {
+  border-color: var(--primary-color, #1262AF);
+  background-color: #FFFFFF;
+}
+
+.newsletter-submit-btn {
+  width: 100%;
+  height: 46px;
+  background-color: var(--accent-color, #F99A0E);
+  color: #FFFFFF;
+  font-size: 15px;
+  font-weight: 700;
+  border-radius: var(--radius-sm, 8px);
+  box-shadow: 0 4px 12px rgba(249, 154, 14, 0.3);
+  transition: var(--transition);
+}
+
+.newsletter-submit-btn:hover {
+  background-color: var(--accent-hover, #fc9700);
+  transform: translateY(-2px);
+}
+
+.newsletter-success {
+  background-color: #D1FAE5;
+  color: #065F46;
+  padding: 16px;
+  border-radius: var(--radius-sm, 8px);
+  font-weight: 600;
+  font-size: 14px;
+}
+
+/* Footer Bottom Links Bar */
+.footer-links-bar {
+  background: linear-gradient(135deg, #0B5BA8 0%, #1262AF 100%);
+  color: #FFFFFF;
+  padding: 50px 0 24px;
+}
+
+.footer-links-grid {
+  display: grid;
+  grid-template-columns: 2fr repeat(3, 1fr);
+  gap: 40px;
+  margin-bottom: 40px;
+}
+
+.brand-col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.footer-brand-logo {
+  height: 36px;
+  width: auto;
+  filter: brightness(0) invert(1);
+  object-fit: contain;
+}
+
+.footer-desc {
+  font-size: 14px;
+  opacity: 0.85;
+  line-height: 1.6;
+}
+
+.social-icons-row {
+  display: flex;
+  gap: 12px;
+}
+
+.social-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  transition: var(--transition);
+}
+
+.social-icon:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: translateY(-2px);
+}
+
+.footer-col-title {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 16px;
+  letter-spacing: 0.5px;
+}
+
+.footer-link-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer-link-list a {
+  font-size: 14px;
+  opacity: 0.8;
+  transition: var(--transition);
+}
+
+.footer-link-list a:hover {
+  opacity: 1;
+  transform: translateX(4px);
+}
+
+.footer-bottom-copyright {
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  padding-top: 24px;
+  text-align: center;
+  font-size: 13px;
+  opacity: 0.75;
+}
+
+@media (max-width: 992px) {
+  .footer-links-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+  }
+}
+
+@media (max-width: 576px) {
+  .footer-links-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .newsletter-card {
+    padding: 24px 18px;
+  }
 }

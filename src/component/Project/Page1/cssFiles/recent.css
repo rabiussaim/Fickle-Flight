@@ -1,41 +1,65 @@
-.hi{
-    
-    margin-top: 120px;
-}
-.searches{
-    margin-left: 60px;
-}
-.recents{
-    display: flex;
-    justify-content: space-around;
-    align-items: center;
-    width: 1150px;
-    margin-left: 30px;
-    margin-top: 10px;
-    /* background-color: rgb(255, 127, 234); */
-}
-.hlo{
-    display: flex;
-    justify-content: space-between;
-
-}
-.imag{
-    margin-top: 20px;
+.recent-searches-container {
+  width: 100%;
 }
 
-.time{
-    height: 120px;
-    width:560px ;
-    gap: 30px;
-    border: 1px solid #EAEAEA;
-    border-radius: 10px;
-    /* background-color: brown; */
+.recent-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  width: 100%;
 }
-.dept{
-    display: flex;
-    justify-content: center;
-    align-items: center;
+
+.recent-card {
+  background-color: #FFFFFF;
+  border: 1px solid var(--border-color, #EAEAEA);
+  border-radius: var(--radius-md, 12px);
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: var(--shadow-sm, 0 2px 8px rgba(0, 0, 0, 0.06));
+  transition: var(--transition);
 }
-.sin{
-    color: #1262AE;
+
+.recent-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md, 0 4px 16px rgba(0, 0, 0, 0.08));
+  border-color: rgba(18, 98, 175, 0.3);
+}
+
+.route-info-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.airport-code {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--primary-color, #1262AF);
+  letter-spacing: 0.5px;
+}
+
+.flight-arrow-icon img {
+  height: 24px;
+  width: auto;
+}
+
+.depart-date-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border-color, #EAEAEA);
+}
+
+.depart-label {
+  font-size: 13px;
+  color: var(--text-sub, #57575D);
+}
+
+@media (max-width: 600px) {
+  .recent-cards-grid {
+    grid-template-columns: 1fr;
+  }
 }
