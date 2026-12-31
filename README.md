@@ -1,70 +1,76 @@
-# Getting Started with Create React App
+# ✈️ Fickle Flight
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A modern, fully responsive flight booking web app built with React. Fickle Flight lets users explore destinations, search flights, and browse hotels through a clean tab-based interface.
 
-## Available Scripts
+## Features
 
-In the project directory, you can run:
+- **Explore tab** — landing view for discovering trips and offers
+- **Flights tab** — flight search and results view
+- **Hotels tab** — hotel browsing view
+- **Floating quick tab switcher** — switch between Explore, Flights, and Hotels from anywhere in the app
+- **Fully responsive UI** — designed to work across mobile, tablet, and desktop screen sizes
 
-### `npm start`
+## Tech Stack
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- [React 19](https://react.dev/) with Create React App (`react-scripts` 5)
+- [React Router DOM 7](https://reactrouter.com/) for routing
+- [Axios](https://axios-http.com/) for HTTP requests
+- Plain CSS for component styling
+- Jest + React Testing Library for tests
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Getting Started
 
-### `npm test`
+### Prerequisites
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+- Node.js and npm installed
 
-### `npm run build`
+### Installation
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```bash
+git clone https://github.com/rabiussaim/Fickle-Flight.git
+cd Fickle-Flight
+npm install
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### Run locally
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+```bash
+npm start
+```
 
-### `npm run eject`
+Open [http://localhost:3000](http://localhost:3000) to view the app in your browser. The page reloads automatically when you make changes.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+### Run tests
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+```bash
+npm test
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+### Production build
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+```bash
+npm run build
+```
 
-## Learn More
+This builds the app for production into the `build` folder, with React bundled in production mode and the build minified for the best performance.
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## Project Structure
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+```
+src/
+├── App.js                  # Root component with tab navigation (Explore / Flights / Hotels)
+├── index.js                # App entry point
+├── index.css               # Global styles
+└── component/
+    └── Project/
+        ├── Page1/          # Explore / landing page
+        └── Page2/
+            └── MainPage/   # Flights and hotels main page
+```
 
-### Code Splitting
+## Author
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+**Hafiz Rabi Us Saim** — MERN Stack Developer
 
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- GitHub: [@rabiussaim](https://github.com/rabiussaim)
+- LinkedIn: [hafiz-rabi-us-saim](https://www.linkedin.com/in/hafiz-rabi-us-saim-637244397)
