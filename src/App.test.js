@@ -1,8 +1,9 @@
 import { render, screen } from '@testing-library/react';
 import App from './App';
 
-test('renders learn react link', () => {
+test('renders the quick tab switcher', () => {
   render(<App />);
-  const linkElement = screen.getByText(/learn react/i);
-  expect(linkElement).toBeInTheDocument();
+  expect(screen.getByRole('button', { name: /explore/i })).toBeInTheDocument();
+  expect(screen.getByRole('button', { name: /flights/i })).toBeInTheDocument();
+  expect(screen.getByRole('button', { name: /hotels/i })).toBeInTheDocument();
 });
