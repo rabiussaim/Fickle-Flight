@@ -1,6 +1,6 @@
 {
-  "short_name": "React App",
-  "name": "Create React App Sample",
+  "short_name": "Fickle Flight",
+  "name": "Fickle Flight \u2014 Flights, Hotels & Travel Offers",
   "icons": [
     {
       "src": "favicon.ico",
@@ -20,6 +20,7 @@
   ],
   "start_url": ".",
   "display": "standalone",
-  "theme_color": "#000000",
-  "background_color": "#ffffff"
+  "theme_color": "#0b5cad",
+  "background_color": "#ffffff",
+  "description": "Explore flights, hotels and travel offers in one responsive React app."
 }
